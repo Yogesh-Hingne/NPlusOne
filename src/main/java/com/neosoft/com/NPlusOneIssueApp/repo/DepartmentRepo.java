@@ -1,0 +1,15 @@
+package com.neosoft.com.NPlusOneIssueApp.repo;
+
+import com.neosoft.com.NPlusOneIssueApp.entity.Department;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface DepartmentRepo extends JpaRepository<Department, Integer> {
+
+    @Query("SELECT DISTINCT d FROM Department d LEFT JOIN FETCH d.employees")
+    List<Department> findAllWithEmployees();
+}
